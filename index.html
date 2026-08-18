@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e13">
+<title>Spectra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0e13;color:#f7f7fa;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif}
+.app{max-width:430px;margin:auto;min-height:100vh;padding:18px 18px 92px}
+header{display:flex;align-items:center;gap:12px;padding:8px 2px 20px}.logo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;background:linear-gradient(135deg,#9b68ff,#347cff)}header h1{font-size:27px;margin:0}header .spacer{flex:1}header span{font-size:25px;margin-left:12px}
+.card{background:#19191f;border:1px solid #23232b;border-radius:27px;padding:20px;margin-bottom:18px}.wallet{display:flex;align-items:center;gap:10px;color:#eee}.walletdot{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#9b68ff,#347cff)}.wallet small{color:#aaa}
+.balance{text-align:center;font-size:44px;font-weight:800;letter-spacing:-1.5px;margin:20px 0 8px}.gain{text-align:center;color:#29df83;font-weight:700}.gain b{background:#173526;padding:5px 9px;border-radius:20px;margin-left:7px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:22px}.action{background:#222229;border-radius:18px;padding:16px 5px;text-align:center;color:#ae88ff}.action div{font-size:26px}.action label{display:block;margin-top:7px;font-size:13px}
+.welcome{display:flex;align-items:center;gap:14px}.star{font-size:46px;color:#a979ff}.welcome strong{font-size:17px}.welcome p{margin:5px 0 0;color:#999;font-size:14px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.section-title h2{font-size:21px;margin:0}.section-title button,.edit{background:none;border:0;color:#ad82ff;font-size:15px;font-weight:700}
+.asset{display:flex;align-items:center;gap:12px;background:#19191f;border:1px solid #23232b;border-radius:17px;padding:13px;margin:8px 0}.coin{width:48px;height:48px;border-radius:50%;background:#25252d;display:grid;place-items:center;font-weight:800;font-size:19px}.asset .info{flex:1}.asset strong{display:block}.asset small{color:#999;display:block;margin-top:4px}.value{text-align:right}.value small{color:#29df83;font-weight:700}
+.edit{width:100%;text-align:left;background:#19191f;border:1px solid #23232b;border-radius:17px;padding:18px;margin-top:9px}
+.sim{text-align:center;color:#777;font-size:10px;letter-spacing:1px;margin:13px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;justify-content:space-around;padding:10px 5px 14px;background:rgba(22,22,28,.94);backdrop-filter:blur(15px);border-top:1px solid #292931}nav button{background:none;border:0;color:#888;font-size:11px}nav button.active{color:#ae82ff}nav i{display:block;font-style:normal;font-size:22px;margin-bottom:3px}
+dialog{border:0;border-radius:24px;background:#1c1c23;color:white;width:min(390px,92%);padding:22px}dialog::backdrop{background:#0008}input{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #373741;border-radius:12px;background:#111117;color:white;font-size:17px}dialog button{padding:12px 18px;border:0;border-radius:12px;font-weight:700}.save{background:#a979ff;color:white}.cancel{background:#303039;color:white;margin-left:7px}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="logo">S</div><h1>Spectra</h1><div class="spacer"></div><span>⌗</span><span>♧</span></header>
+
+<section class="card">
+<div class="wallet"><div class="walletdot"></div><strong id="walletName">Main Wallet</strong><small>⌄</small></div>
+<div class="balance" id="balance">$24,785.62</div>
+<div class="gain">+$1,204.35 <b>+5.11%</b></div>
+<div class="actions">
+<div class="action"><div>↗</div><label>Send</label></div><div class="action"><div>↙</div><label>Receive</label></div><div class="action"><div>⇄</div><label>Swap</label></div><div class="action"><div>$</div><label>Buy</label></div>
+</div></section>
+
+<section class="card welcome"><div class="star">✦</div><div><strong>Welcome to Spectra</strong><p>Your fictional Web3 roleplay wallet.</p></div></section>
+
+<div class="section-title"><h2>Assets</h2><button onclick="openEdit()">Manage</button></div>
+<div class="asset"><div class="coin">S</div><div class="info"><strong>Solana</strong><small>2.4567 SOL</small></div><div class="value"><strong id="solValue">$16,244.35</strong><small>+5.11%</small></div></div>
+<div class="asset"><div class="coin">$</div><div class="info"><strong>USDC</strong><small>3,250.00 USDC</small></div><div class="value"><strong>$3,250.00</strong><small>+0.01%</small></div></div>
+<div class="asset"><div class="coin">Ξ</div><div class="info"><strong>Ethereum</strong><small>1.2345 ETH</small></div><div class="value"><strong>$3,012.47</strong><small>+2.45%</small></div></div>
+<div class="asset"><div class="coin">B</div><div class="info"><strong>BONK</strong><small>12,345,678 BONK</small></div><div class="value"><strong>$1,278.80</strong><small>+3.21%</small></div></div>
+
+<button class="edit" onclick="openEdit()">⚙ Edit LARP Balance</button>
+<div class="sim">SIMULATION • NO REAL FUNDS</div>
+</main>
+
+<nav><button class="active"><i>⌂</i>Home</button><button><i>◎</i>Explore</button><button><i>◔</i>Portfolio</button><button><i>☷</i>Activity</button><button onclick="openEdit()"><i>⚙</i>Settings</button></nav>
+
+<dialog id="editor">
+<h2>Edit LARP Wallet</h2>
+<label>Wallet name</label><input id="nameInput">
+<label>Displayed USD balance</label><input id="balanceInput" inputmode="decimal">
+<p style="color:#999;font-size:13px">Fictional/offline display only. No blockchain, payments, or real funds.</p>
+<button class="save" onclick="saveEdit()">Save</button><button class="cancel" onclick="editor.close()">Cancel</button>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+let wallet=localStorage.getItem("spectraName")||"Main Wallet";
+let amount=parseFloat(localStorage.getItem("spectraBalance")||"24785.62");
+function render(){ $("walletName").textContent=wallet; $("balance").textContent=amount.toLocaleString("en-US",{style:"currency",currency:"USD"}); $("solValue").textContent=(amount*.655).toLocaleString("en-US",{style:"currency",currency:"USD"});}
+function openEdit(){ $("nameInput").value=wallet; $("balanceInput").value=amount.toFixed(2); editor.showModal(); }
+function saveEdit(){wallet=$("nameInput").value.trim()||"Main Wallet"; amount=parseFloat($("balanceInput").value.replace(/,/g,""))||amount;localStorage.setItem("spectraName",wallet);localStorage.setItem("spectraBalance",amount);render();editor.close();}
+render();
+</script>
+</body>
+</html>
